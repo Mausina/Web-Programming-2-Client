@@ -3,6 +3,13 @@
   <span class="spacer"></span>
   <a mat-button routerLink="/strategies">Strategies</a>
   <a mat-button routerLink="/snipes">Snipes</a>
+  @if (isLoggedIn()) {
+    <span class="user">{{ user()?.username }}</span>
+    <button mat-button (click)="logout()">Logout</button>
+  } @else {
+    <a mat-button routerLink="/login">Login</a>
+    <a mat-button routerLink="/register">Register</a>
+  }
 </mat-toolbar>
 
 <main>

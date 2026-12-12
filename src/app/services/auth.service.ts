@@ -63,8 +63,10 @@ export class AuthService {
 
   private store(res: LoginResponse): void {
     this.accessToken.set(res.accessToken);
-    this.user.set(res.user);
     localStorage.setItem(TOKEN_KEY, res.accessToken);
-    localStorage.setItem(USER_KEY, JSON.stringify(res.user));
+    if (res.user) {
+      this.user.set(res.user);
+      localStorage.setItem(USER_KEY, JSON.stringify(res.user));
+    }
   }
 }
