@@ -51,12 +51,16 @@ export class StrategyList implements OnInit {
   }
 
   remove(strategy: Strategy): void {
+    if (!confirm(`Delete "${strategy.name}" and its snipes?`)) {
+      return;
+    }
     this.service.delete(strategy._id).subscribe({
       next: () => {
         this.snackBar.open(`Deleted "${strategy.name}"`, 'OK', { duration: 3000 });
         this.load();
       },
-      error: () => this.snackBar.open('Delete failed', 'OK', { duration: 3000 }),
+      // the API explains why it refused, for example when the strategy is not yours
+      error: (err) => this.snackBar.open(err?.error?.message ?? 'Delete failed', 'OK', { duration: 4000 }),
     });
   }
 }

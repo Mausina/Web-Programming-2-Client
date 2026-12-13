@@ -50,12 +50,16 @@ export class SnipeList implements OnInit {
   }
 
   remove(snipe: Snipe): void {
+    if (!confirm(`Delete the snipe "${snipe.tokenName}"?`)) {
+      return;
+    }
     this.service.delete(snipe._id).subscribe({
       next: () => {
         this.snackBar.open(`Deleted "${snipe.tokenName}"`, 'OK', { duration: 3000 });
         this.load();
       },
-      error: () => this.snackBar.open('Delete failed', 'OK', { duration: 3000 }),
+      // the API explains why it refused, for example when the snipe is not yours
+      error: (err) => this.snackBar.open(err?.error?.message ?? 'Delete failed', 'OK', { duration: 4000 }),
     });
   }
 }

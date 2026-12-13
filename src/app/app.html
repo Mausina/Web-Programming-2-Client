@@ -1,9 +1,9 @@
 <mat-toolbar color="primary">
   <span>SniperLab</span>
   <span class="spacer"></span>
-  <a mat-button routerLink="/strategies">Strategies</a>
-  <a mat-button routerLink="/snipes">Snipes</a>
   @if (isLoggedIn()) {
+    <a mat-button routerLink="/strategies">Strategies</a>
+    <a mat-button routerLink="/snipes">Snipes</a>
     <span class="user">{{ user()?.username }}</span>
     <button mat-button (click)="logout()">Logout</button>
   } @else {

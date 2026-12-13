@@ -94,8 +94,10 @@ export class SnipeForm implements OnInit {
         this.snackBar.open(id ? 'Snipe updated' : 'Snipe created', 'OK', { duration: 3000 });
         this.router.navigate(['/snipes']);
       },
-      error: () => {
-        this.snackBar.open('Save failed. Check the values and the API.', 'OK', { duration: 3000 });
+      // the API explains why it refused, for example when the record is not yours
+      error: (err) => {
+        const message = err?.error?.message ?? 'Save failed. Check the values and the API.';
+        this.snackBar.open(message, 'OK', { duration: 4000 });
         this.saving.set(false);
       },
     });
